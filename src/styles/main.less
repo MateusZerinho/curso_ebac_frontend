@@ -1,0 +1,105 @@
+@import "variaveis.less";
+@import "mapas.less";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Roboto, sans-serif;
+}
+
+body {
+    background-color: @cor-fundo;
+}
+
+li {
+    list-style: none;
+}
+
+.container {
+    max-width: @largura-container;
+    width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    background-color: @cor-header;
+    position: sticky;
+    top: 0;
+    left: 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: @padding-header;
+}
+
+.menu {
+    display: flex;
+}
+
+.menu li {
+    font-weight: bold;
+    margin-left: 24px;
+}
+
+.menu li a {
+    color: @cor-texto;
+    text-decoration: none;
+}
+
+section {
+    padding: 56px 0;
+}
+
+.products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, @largura-produto);
+    column-gap: @gap-coluna;
+    row-gap: @gap-linha;
+    width: 100%;
+}
+
+.product-item img {
+    width: 100%;
+    border-radius: @bordas-arredondadas;
+}
+
+.product-button {
+    display: block;
+    background-color: @cor-botao;
+    color: @cor-texto;
+    text-align: center;
+    padding: @padding-botao;
+    border-radius: @bordas-botao;
+    margin-top: 8px;
+    text-decoration: none;
+}
+
+.product-button:hover {
+    background-color: @cor-botao-hover;
+}
+
+@media @media-desktop {
+    .container {
+        max-width: @largura-container-mobile;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, @largura-produto-mob);
+        column-gap: 3%;
+    }
+}
+
+@media @media-mobile {
+    .products {
+        display: block;
+    }
+
+    .product-item  {
+        margin-bottom: 32px;
+    }
+}
